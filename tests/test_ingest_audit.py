@@ -64,7 +64,7 @@ def injected_case(draw):
     return n_days, gap_start, gap_len, cells
 
 
-# Feature: caelum, Property 3: Audit counts match injected data
+# Feature: v1, Property 3: Audit counts match injected data
 # **Validates: Requirements 1.4, 3.1, 3.2**
 @settings(max_examples=100, deadline=None)
 @given(injected_case())
@@ -98,7 +98,7 @@ def test_audit_counts_match_injected_data(case):
         assert audit["imputed"][col]["count"] == 0
 
 
-# Feature: caelum, Property 4: Missing column is reported
+# Feature: v1, Property 4: Missing column is reported
 # **Validates: Requirements 1.3**
 @settings(max_examples=100, deadline=None)
 @given(
