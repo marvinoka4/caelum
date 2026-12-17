@@ -67,6 +67,42 @@ export function bestModels(metrics: MetricsData): Best[] {
   return out;
 }
 
+export interface SplitSpan {
+  key: "train" | "validation" | "test";
+  label: string;
+  end: string;
+  /** Share of the full timeline, between 0 and 1. */
+  fraction: number;
+}
+
+const MS_PER_DAY = 86_400_000;
+
+/**
+ * Chronological split segments. Widths follow the calendar when the first
+ * dataset date is known, and fall back to equal thirds otherwise.
+ */
+export function splitSpans(m: MethodologyData): SplitSpan[] {
+  const s = obj(m.splits);
+  const ends = [str(s.train_end), str(s.val_end), str(s.test_end)];
+  if (ends.some((e) => e === undefined)) return [];
+  const [trainEnd, valEnd, testEnd] = ends as string[];
+  const starts = datasets(m)
+    .map((d) => d.first_date)
+    .filter((d): d is string => d !== undefined)
+    .sort();
+  const t = (d: string) => Date.parse(d);
+  const bounds = [starts[0] === undefined ? Number.NaN : t(starts[0]), t(trainEnd), t(valEnd), t(testEnd)];
+  const days = [1, 2, 3].map((i) => (bounds[i] - bounds[i - 1]) / MS_PER_DAY);
+  const total = days.reduce((a, b) => a + b, 0);
+  const usable = days.every((d) => Number.isFinite(d) && d > 0) && total > 0;
+  const frac = (i: number) => (usable ? days[i] / total : 1 / 3);
+  return [
+    { key: "train", label: "Train", end: trainEnd, fraction: frac(0) },
+    { key: "validation", label: "Validation", end: valEnd, fraction: frac(1) },
+    { key: "test", label: "Test", end: testEnd, fraction: frac(2) },
+  ];
+}
+
 export function failureCount(metrics: MetricsData): number {
   return arr(metrics.failures).length;
 }

@@ -1,1 +1,68 @@
 @import "tailwindcss";
+
+/*
+ * Caelum design tokens. Tailwind v4 reads its theme from CSS, so this block
+ * is the Tailwind config: each --color-* token becomes bg-*, text-*, border-*
+ * and so on. Chart code reads the same values from components/theme.ts.
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f3f5f8;
+  --color-line: #e6eaf0;
+
+  --color-ink: #151b2e;
+  --color-muted: #7b8499;
+
+  --color-accent: #ec135a;
+  --color-positive: #10c98f;
+  --color-gold: #f7c65e;
+  /* Darker shade of the positive accent for small text on light fills. */
+  --color-positive-ink: #087a58;
+
+  --color-hydro: #3b82f6;
+  --color-biomass: #6366f1;
+
+  --shadow-card: 0 1px 2px rgb(21 27 46 / 0.04), 0 8px 24px rgb(21 27 46 / 0.06);
+  --shadow-tooltip: 0 8px 30px rgb(21 27 46 / 0.14);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* Numbers line up in tables, KPIs and chart axes. */
+  table,
+  .recharts-text,
+  .recharts-cartesian-axis-tick-value,
+  .recharts-legend-item-text {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Chart gridlines and cursors stay quiet. */
+.recharts-cartesian-grid line {
+  stroke: var(--color-line);
+}
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

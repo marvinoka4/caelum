@@ -32,7 +32,15 @@ export default function ForecastView() {
     };
   }, []);
 
-  if (state.kind === "loading") return <p className="text-sm text-slate-600">Loading forecast data...</p>;
+  if (state.kind === "loading") {
+    return (
+      <div className="space-y-4" aria-busy="true">
+        <div className="h-10 w-2/3 animate-pulse rounded-xl bg-surface" />
+        <div className="h-64 animate-pulse rounded-2xl bg-surface" />
+        <p className="sr-only">Loading forecast data</p>
+      </div>
+    );
+  }
   if (state.kind === "error") return <ErrorNotice error={state.error} />;
   const data = state.data;
   const t = target ?? data.targets[0];
@@ -48,14 +56,48 @@ interface LoadedProps {
   setModel: (m: string) => void;
 }
 
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-line bg-canvas p-5 shadow-card sm:p-7">
+      <h3 className="mb-5 text-base font-bold tracking-tight">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
 function Loaded({ data, target, model, setTarget, setModel }: LoadedProps) {
   const series = data.series[target][model];
   const seasons = data.bySeason[target][model];
   const coveragePct = useMemo(() => Math.round((1 - data.intervalAlpha) * 100), [data.intervalAlpha]);
   const cov = data.coverage[target][model] ?? null;
-  const selectCls = "rounded border border-slate-300 bg-white px-2 py-1 text-sm";
   return (
     <div className="space-y-8">
+      <div role="tablist" aria-label="Target series" className="flex gap-6 overflow-x-auto border-b border-line">
+        {data.targets.map((x) => {
+          const on = x === target;
+          return (
+            <button
+              key={x}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTarget(x)}
+              className={`relative -mb-px whitespace-nowrap pb-3 text-sm font-semibold transition-colors ${
+                on ? "text-ink" : "text-muted hover:text-ink"
+              }`}
+            >
+              {targetLabel(x)}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent transition-opacity ${
+                  on ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </button>
+          );
+        })}
+      </div>
+
       <Scorecard
         data={data}
         target={target}
@@ -65,43 +107,49 @@ function Loaded({ data, target, model, setTarget, setModel }: LoadedProps) {
           setModel(m);
         }}
       />
-      <section aria-labelledby="sel-h" className="space-y-4">
-        <h2 id="sel-h" className="text-lg font-semibold">Model detail</h2>
-        <div className="flex flex-wrap gap-4">
-          <label className="text-sm">
-            <span className="mr-2">Source</span>
-            <select className={selectCls} value={target} onChange={(e) => setTarget(e.target.value)}>
-              {data.targets.map((x) => <option key={x} value={x}>{targetLabel(x)}</option>)}
-            </select>
-          </label>
-          <label className="text-sm">
-            <span className="mr-2">Model</span>
-            <select className={selectCls} value={model} onChange={(e) => setModel(e.target.value)}>
-              {data.models.map((x) => <option key={x} value={x}>{modelLabel(x)}</option>)}
-            </select>
-          </label>
+
+      <section aria-labelledby="sel-h" className="space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="sel-h" className="text-lg font-bold tracking-tight">Model detail</h2>
+          <div role="group" aria-label="Active model" className="flex flex-wrap gap-2">
+            {data.models.map((x) => {
+              const on = x === model;
+              return (
+                <button
+                  key={x}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setModel(x)}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
+                    on
+                      ? "border-accent bg-accent text-canvas"
+                      : "border-line bg-canvas text-muted hover:text-ink"
+                  }`}
+                >
+                  {modelLabel(x)}
+                </button>
+              );
+            })}
+          </div>
         </div>
         {series.status === "failed" ? (
-          <div role="status" className="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            <p className="font-semibold">
+          <div role="status" className="rounded-2xl border border-accent/30 bg-accent/5 p-5 text-sm text-ink">
+            <p className="font-bold text-accent">
               {modelLabel(model)} failed for {targetLabel(target)}.
             </p>
-            <p>No metrics or forecasts were recorded. Reason: {series.message}</p>
+            <p className="mt-1 text-muted">No metrics or forecasts were recorded. Reason: {series.message}</p>
           </div>
         ) : (
-          <div className="space-y-8">
-            <div>
-              <h3 className="mb-2 font-medium">Actual versus predicted</h3>
+          <div className="space-y-6">
+            <Panel title="Actual versus predicted">
               <ForecastChart series={series} unit={data.unit} coveragePct={coveragePct} coverageObserved={cov} />
-            </div>
-            <div>
-              <h3 className="mb-2 font-medium">Residual diagnostics</h3>
+            </Panel>
+            <Panel title="Residual diagnostics">
               <ResidualPanel series={series} unit={data.unit} />
-            </div>
-            <div>
-              <h3 className="mb-2 font-medium">Seasonal breakdown</h3>
+            </Panel>
+            <Panel title="Seasonal breakdown">
               <SeasonalBreakdown seasons={seasons} unit={data.unit} />
-            </div>
+            </Panel>
           </div>
         )}
       </section>

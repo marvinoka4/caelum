@@ -48,17 +48,27 @@ export default function MethodologyPage() {
   }, []);
 
   return (
-    <article>
-      <h1 className="text-2xl font-semibold">Methodology and Reproducibility</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        Where the data comes from, how it was cleaned, how models were tested and what was found.
-      </p>
-      {!s.done ? <p className="mt-6 text-sm text-slate-500">Loading</p> : null}
-      <div className="mt-4 space-y-3">
-        {s.errors.map((e) => (
-          <ErrorNotice key={e.file} file={e.file} detail={e.detail} />
-        ))}
-      </div>
+    <article className="space-y-6">
+      <header>
+        <h1 className="text-3xl font-extrabold tracking-tight">Methodology and Reproducibility</h1>
+        <p className="mt-2 max-w-2xl text-muted">
+          Where the data comes from, how it was cleaned, how models were tested and what was found.
+        </p>
+      </header>
+      {!s.done ? (
+        <div className="space-y-4" aria-busy="true">
+          <div className="h-40 animate-pulse rounded-2xl bg-surface" />
+          <div className="h-40 animate-pulse rounded-2xl bg-surface" />
+          <p className="sr-only">Loading</p>
+        </div>
+      ) : null}
+      {s.errors.length > 0 ? (
+        <div className="space-y-3">
+          {s.errors.map((e) => (
+            <ErrorNotice key={e.file} file={e.file} detail={e.detail} />
+          ))}
+        </div>
+      ) : null}
       {s.methodology ? (
         <>
           <Provenance m={s.methodology} />

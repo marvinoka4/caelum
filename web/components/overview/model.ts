@@ -1,16 +1,17 @@
 import { filterBySeason, filterByYears, seasonOf, yearOf } from "../../lib/filters";
 import type { Season } from "../../lib/types";
+import { COLORS } from "../theme";
 
 export const SOURCES = ["wind", "solar", "hydro", "biomass"] as const;
 export type Source = (typeof SOURCES)[number];
 
 export const SOURCE_COLOURS: Record<Source | "demand" | "share", string> = {
-  wind: "#0284c7",
-  solar: "#f59e0b",
-  hydro: "#0d9488",
-  biomass: "#65a30d",
-  demand: "#334155",
-  share: "#7c3aed",
+  wind: COLORS.positive,
+  solar: COLORS.gold,
+  hydro: COLORS.hydro,
+  biomass: COLORS.biomass,
+  demand: COLORS.accent,
+  share: COLORS.ink,
 };
 
 export const TRENDS_FILE = "trends.json";

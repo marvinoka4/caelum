@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { loadSummary, loadTrends } from "../../lib/data";
 import type { Season } from "../../lib/types";
 import { AnnualShareChart, GenerationVsDemand, SeasonPanelChart, ShareChart } from "./Charts";
 import FilterBar from "./FilterBar";
+import { KpiCards, KpiSkeleton } from "./KpiCards";
+import { buildKpis, type Kpi } from "./kpis";
 import {
   OverviewLoadError,
   SOURCES,
@@ -17,9 +20,9 @@ import {
 
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded border border-slate-200 bg-white p-4">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      {note ? <p className="mb-2 text-sm text-slate-600">{note}</p> : null}
+    <section className="rounded-2xl border border-line bg-canvas p-5 shadow-card sm:p-7">
+      <h2 className="text-lg font-bold tracking-tight">{title}</h2>
+      {note ? <p className="mb-6 mt-1 max-w-2xl text-sm text-muted">{note}</p> : <div className="mb-6" />}
       {children}
     </section>
   );
@@ -28,6 +31,7 @@ function Card({ title, note, children }: { title: string; note?: string; childre
 export default function OverviewView() {
   const [data, setData] = useState<OverviewData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [kpis, setKpis] = useState<Kpi[] | null>(null);
   const [years, setYears] = useState<number[] | null>(null);
   const [season, setSeason] = useState<Season | null>(null);
   const [visible, setVisible] = useState<ReadonlySet<Source>>(new Set(SOURCES));
@@ -51,6 +55,17 @@ export default function OverviewView() {
     };
   }, []);
 
+  useEffect(() => {
+    let live = true;
+    Promise.all([loadSummary().catch(() => null), loadTrends()]).then(
+      ([summary, trends]) => live && setKpis(buildKpis(summary, trends)),
+      () => live && setKpis([]),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const filters = useMemo(() => ({ years, season }), [years, season]);
   const yearList = useMemo(() => (data ? availableYears(data.months) : []), [data]);
   const months = useMemo(() => (data ? applyFilters(data.months, filters) : []), [data, filters]);
@@ -63,12 +78,20 @@ export default function OverviewView() {
 
   if (error) {
     return (
-      <div role="alert" className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+      <div role="alert" className="rounded-2xl border border-accent/30 bg-accent/5 p-5 text-sm font-medium text-accent">
         {error}
       </div>
     );
   }
-  if (!data) return <p className="text-sm text-slate-600">Loading data</p>;
+  if (!data) {
+    return (
+      <div className="space-y-8" aria-busy="true">
+        <KpiSkeleton />
+        <div className="h-96 animate-pulse rounded-2xl bg-surface" />
+        <p className="sr-only">Loading data</p>
+      </div>
+    );
+  }
 
   const toggleSource = (s: Source) =>
     setVisible((prev) => {
@@ -79,13 +102,14 @@ export default function OverviewView() {
     });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header>
-        <h1 className="text-2xl font-semibold">Overview and trends</h1>
-        <p className="mt-1 text-slate-600">
+        <h1 className="text-3xl font-extrabold tracking-tight">Overview and trends</h1>
+        <p className="mt-2 text-muted">
           Monthly UK renewable generation by source against demand.
         </p>
       </header>
+      {kpis === null ? <KpiSkeleton /> : <KpiCards kpis={kpis} />}
       <FilterBar
         years={yearList}
         selectedYears={years}
@@ -100,7 +124,7 @@ export default function OverviewView() {
       </Card>
       <Card title="Renewable share of demand" note={data.shareDefinition}>
         <ShareChart rows={share} />
-        <h3 className="mt-4 text-sm font-medium">Annual share (complete years)</h3>
+        <h3 className="mb-4 mt-8 text-sm font-bold">Annual share (complete years)</h3>
         <AnnualShareChart rows={annual} />
       </Card>
       <Card
