@@ -1,0 +1,946 @@
+{
+  "daily": {
+    "first_date": "2011-05-27",
+    "last_date": "2026-12-17",
+    "rows": 5684
+  },
+  "demand_check": {
+    "generation_demand_last_valid_date": "2026-12-16",
+    "mape": 0.12303024160834783,
+    "median_ape": 0.11614405887278384,
+    "neso_extension_range": null,
+    "overlap_days": 330,
+    "reference": "neso"
+  },
+  "duplicate_rule": "last",
+  "first_valid": {
+    "biomass": "2012-02-02",
+    "demand": "2011-05-28",
+    "hydro": "2011-05-28",
+    "solar": "2016-10-30",
+    "total_renewables": "2016-10-30",
+    "wind": "2011-05-28"
+  },
+  "gap_handling": {
+    "max_impute_gap_days": 4,
+    "min_day_coverage": 0.9,
+    "series": {
+      "biomass": {
+        "gaps": [
+          {
+            "days": 1,
+            "end": "2013-02-02",
+            "imputed": true,
+            "start": "2013-02-02"
+          },
+          {
+            "days": 1,
+            "end": "2013-04-03",
+            "imputed": true,
+            "start": "2013-04-03"
+          },
+          {
+            "days": 1,
+            "end": "2013-05-30",
+            "imputed": true,
+            "start": "2013-05-30"
+          },
+          {
+            "days": 1,
+            "end": "2013-07-13",
+            "imputed": true,
+            "start": "2013-07-13"
+          },
+          {
+            "days": 1,
+            "end": "2014-03-26",
+            "imputed": true,
+            "start": "2014-03-26"
+          },
+          {
+            "days": 1,
+            "end": "2014-07-25",
+            "imputed": true,
+            "start": "2014-07-25"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-19",
+            "imputed": true,
+            "start": "2014-11-19"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-24",
+            "imputed": true,
+            "start": "2014-11-24"
+          },
+          {
+            "days": 1,
+            "end": "2014-12-08",
+            "imputed": true,
+            "start": "2014-12-08"
+          },
+          {
+            "days": 2,
+            "end": "2015-07-23",
+            "imputed": true,
+            "start": "2015-07-22"
+          },
+          {
+            "days": 1,
+            "end": "2015-11-18",
+            "imputed": true,
+            "start": "2015-11-18"
+          },
+          {
+            "days": 2,
+            "end": "2016-01-21",
+            "imputed": true,
+            "start": "2016-01-20"
+          },
+          {
+            "days": 2,
+            "end": "2016-09-13",
+            "imputed": true,
+            "start": "2016-09-12"
+          },
+          {
+            "days": 1,
+            "end": "2017-01-21",
+            "imputed": true,
+            "start": "2017-01-21"
+          },
+          {
+            "days": 1,
+            "end": "2018-11-22",
+            "imputed": true,
+            "start": "2018-11-22"
+          },
+          {
+            "days": 1,
+            "end": "2019-12-08",
+            "imputed": true,
+            "start": "2019-12-08"
+          },
+          {
+            "days": 1,
+            "end": "2024-07-09",
+            "imputed": true,
+            "start": "2024-07-09"
+          },
+          {
+            "days": 2,
+            "end": "2024-10-05",
+            "imputed": true,
+            "start": "2024-10-04"
+          },
+          {
+            "days": 4,
+            "end": "2025-03-20",
+            "imputed": true,
+            "start": "2025-03-17"
+          },
+          {
+            "days": 2,
+            "end": "2025-07-25",
+            "imputed": true,
+            "start": "2025-07-24"
+          },
+          {
+            "days": 1,
+            "end": "2025-07-30",
+            "imputed": true,
+            "start": "2025-07-30"
+          },
+          {
+            "days": 1,
+            "end": "2025-08-01",
+            "imputed": true,
+            "start": "2025-08-01"
+          },
+          {
+            "days": 1,
+            "end": "2025-09-08",
+            "imputed": true,
+            "start": "2025-09-08"
+          }
+        ],
+        "leading_missing_days": 251,
+        "trailing_missing_days": 1
+      },
+      "demand": {
+        "gaps": [
+          {
+            "days": 1,
+            "end": "2011-08-09",
+            "imputed": true,
+            "start": "2011-08-09"
+          },
+          {
+            "days": 1,
+            "end": "2013-02-02",
+            "imputed": true,
+            "start": "2013-02-02"
+          },
+          {
+            "days": 1,
+            "end": "2013-04-03",
+            "imputed": true,
+            "start": "2013-04-03"
+          },
+          {
+            "days": 1,
+            "end": "2013-05-30",
+            "imputed": true,
+            "start": "2013-05-30"
+          },
+          {
+            "days": 1,
+            "end": "2013-07-13",
+            "imputed": true,
+            "start": "2013-07-13"
+          },
+          {
+            "days": 1,
+            "end": "2014-03-26",
+            "imputed": true,
+            "start": "2014-03-26"
+          },
+          {
+            "days": 1,
+            "end": "2014-07-25",
+            "imputed": true,
+            "start": "2014-07-25"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-19",
+            "imputed": true,
+            "start": "2014-11-19"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-24",
+            "imputed": true,
+            "start": "2014-11-24"
+          },
+          {
+            "days": 1,
+            "end": "2014-12-08",
+            "imputed": true,
+            "start": "2014-12-08"
+          },
+          {
+            "days": 2,
+            "end": "2015-07-23",
+            "imputed": true,
+            "start": "2015-07-22"
+          },
+          {
+            "days": 1,
+            "end": "2015-11-18",
+            "imputed": true,
+            "start": "2015-11-18"
+          },
+          {
+            "days": 2,
+            "end": "2016-01-21",
+            "imputed": true,
+            "start": "2016-01-20"
+          },
+          {
+            "days": 2,
+            "end": "2016-09-13",
+            "imputed": true,
+            "start": "2016-09-12"
+          },
+          {
+            "days": 1,
+            "end": "2017-01-21",
+            "imputed": true,
+            "start": "2017-01-21"
+          },
+          {
+            "days": 1,
+            "end": "2018-11-22",
+            "imputed": true,
+            "start": "2018-11-22"
+          },
+          {
+            "days": 1,
+            "end": "2019-12-08",
+            "imputed": true,
+            "start": "2019-12-08"
+          },
+          {
+            "days": 1,
+            "end": "2024-07-09",
+            "imputed": true,
+            "start": "2024-07-09"
+          },
+          {
+            "days": 2,
+            "end": "2024-10-05",
+            "imputed": true,
+            "start": "2024-10-04"
+          },
+          {
+            "days": 4,
+            "end": "2025-03-20",
+            "imputed": true,
+            "start": "2025-03-17"
+          },
+          {
+            "days": 2,
+            "end": "2025-07-25",
+            "imputed": true,
+            "start": "2025-07-24"
+          },
+          {
+            "days": 1,
+            "end": "2025-07-30",
+            "imputed": true,
+            "start": "2025-07-30"
+          },
+          {
+            "days": 1,
+            "end": "2025-08-01",
+            "imputed": true,
+            "start": "2025-08-01"
+          },
+          {
+            "days": 1,
+            "end": "2025-09-08",
+            "imputed": true,
+            "start": "2025-09-08"
+          }
+        ],
+        "leading_missing_days": 1,
+        "trailing_missing_days": 1
+      },
+      "hydro": {
+        "gaps": [
+          {
+            "days": 1,
+            "end": "2011-08-09",
+            "imputed": true,
+            "start": "2011-08-09"
+          },
+          {
+            "days": 1,
+            "end": "2013-02-02",
+            "imputed": true,
+            "start": "2013-02-02"
+          },
+          {
+            "days": 1,
+            "end": "2013-04-03",
+            "imputed": true,
+            "start": "2013-04-03"
+          },
+          {
+            "days": 1,
+            "end": "2013-05-30",
+            "imputed": true,
+            "start": "2013-05-30"
+          },
+          {
+            "days": 1,
+            "end": "2013-07-13",
+            "imputed": true,
+            "start": "2013-07-13"
+          },
+          {
+            "days": 1,
+            "end": "2014-03-26",
+            "imputed": true,
+            "start": "2014-03-26"
+          },
+          {
+            "days": 1,
+            "end": "2014-07-25",
+            "imputed": true,
+            "start": "2014-07-25"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-19",
+            "imputed": true,
+            "start": "2014-11-19"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-24",
+            "imputed": true,
+            "start": "2014-11-24"
+          },
+          {
+            "days": 1,
+            "end": "2014-12-08",
+            "imputed": true,
+            "start": "2014-12-08"
+          },
+          {
+            "days": 2,
+            "end": "2015-07-23",
+            "imputed": true,
+            "start": "2015-07-22"
+          },
+          {
+            "days": 1,
+            "end": "2015-11-18",
+            "imputed": true,
+            "start": "2015-11-18"
+          },
+          {
+            "days": 2,
+            "end": "2016-01-21",
+            "imputed": true,
+            "start": "2016-01-20"
+          },
+          {
+            "days": 2,
+            "end": "2016-09-13",
+            "imputed": true,
+            "start": "2016-09-12"
+          },
+          {
+            "days": 1,
+            "end": "2017-01-21",
+            "imputed": true,
+            "start": "2017-01-21"
+          },
+          {
+            "days": 1,
+            "end": "2018-11-22",
+            "imputed": true,
+            "start": "2018-11-22"
+          },
+          {
+            "days": 1,
+            "end": "2019-12-08",
+            "imputed": true,
+            "start": "2019-12-08"
+          },
+          {
+            "days": 1,
+            "end": "2024-07-09",
+            "imputed": true,
+            "start": "2024-07-09"
+          },
+          {
+            "days": 2,
+            "end": "2024-10-05",
+            "imputed": true,
+            "start": "2024-10-04"
+          },
+          {
+            "days": 4,
+            "end": "2025-03-20",
+            "imputed": true,
+            "start": "2025-03-17"
+          },
+          {
+            "days": 2,
+            "end": "2025-07-25",
+            "imputed": true,
+            "start": "2025-07-24"
+          },
+          {
+            "days": 1,
+            "end": "2025-07-30",
+            "imputed": true,
+            "start": "2025-07-30"
+          },
+          {
+            "days": 1,
+            "end": "2025-08-01",
+            "imputed": true,
+            "start": "2025-08-01"
+          },
+          {
+            "days": 1,
+            "end": "2025-09-08",
+            "imputed": true,
+            "start": "2025-09-08"
+          }
+        ],
+        "leading_missing_days": 1,
+        "trailing_missing_days": 1
+      },
+      "solar": {
+        "gaps": [
+          {
+            "days": 1,
+            "end": "2017-01-21",
+            "imputed": true,
+            "start": "2017-01-21"
+          },
+          {
+            "days": 1,
+            "end": "2018-11-22",
+            "imputed": true,
+            "start": "2018-11-22"
+          },
+          {
+            "days": 1,
+            "end": "2019-12-08",
+            "imputed": true,
+            "start": "2019-12-08"
+          },
+          {
+            "days": 1,
+            "end": "2024-07-09",
+            "imputed": true,
+            "start": "2024-07-09"
+          },
+          {
+            "days": 2,
+            "end": "2024-10-05",
+            "imputed": true,
+            "start": "2024-10-04"
+          },
+          {
+            "days": 4,
+            "end": "2025-03-20",
+            "imputed": true,
+            "start": "2025-03-17"
+          },
+          {
+            "days": 2,
+            "end": "2025-07-25",
+            "imputed": true,
+            "start": "2025-07-24"
+          },
+          {
+            "days": 1,
+            "end": "2025-07-30",
+            "imputed": true,
+            "start": "2025-07-30"
+          },
+          {
+            "days": 1,
+            "end": "2025-08-01",
+            "imputed": true,
+            "start": "2025-08-01"
+          },
+          {
+            "days": 1,
+            "end": "2025-09-08",
+            "imputed": true,
+            "start": "2025-09-08"
+          }
+        ],
+        "leading_missing_days": 1983,
+        "trailing_missing_days": 1
+      },
+      "wind": {
+        "gaps": [
+          {
+            "days": 1,
+            "end": "2011-08-09",
+            "imputed": true,
+            "start": "2011-08-09"
+          },
+          {
+            "days": 1,
+            "end": "2013-02-02",
+            "imputed": true,
+            "start": "2013-02-02"
+          },
+          {
+            "days": 1,
+            "end": "2013-04-03",
+            "imputed": true,
+            "start": "2013-04-03"
+          },
+          {
+            "days": 1,
+            "end": "2013-05-30",
+            "imputed": true,
+            "start": "2013-05-30"
+          },
+          {
+            "days": 1,
+            "end": "2013-07-13",
+            "imputed": true,
+            "start": "2013-07-13"
+          },
+          {
+            "days": 1,
+            "end": "2014-03-26",
+            "imputed": true,
+            "start": "2014-03-26"
+          },
+          {
+            "days": 1,
+            "end": "2014-07-25",
+            "imputed": true,
+            "start": "2014-07-25"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-19",
+            "imputed": true,
+            "start": "2014-11-19"
+          },
+          {
+            "days": 1,
+            "end": "2014-11-24",
+            "imputed": true,
+            "start": "2014-11-24"
+          },
+          {
+            "days": 1,
+            "end": "2014-12-08",
+            "imputed": true,
+            "start": "2014-12-08"
+          },
+          {
+            "days": 2,
+            "end": "2015-07-23",
+            "imputed": true,
+            "start": "2015-07-22"
+          },
+          {
+            "days": 1,
+            "end": "2015-11-18",
+            "imputed": true,
+            "start": "2015-11-18"
+          },
+          {
+            "days": 2,
+            "end": "2016-01-21",
+            "imputed": true,
+            "start": "2016-01-20"
+          },
+          {
+            "days": 2,
+            "end": "2016-09-13",
+            "imputed": true,
+            "start": "2016-09-12"
+          },
+          {
+            "days": 1,
+            "end": "2017-01-21",
+            "imputed": true,
+            "start": "2017-01-21"
+          },
+          {
+            "days": 1,
+            "end": "2018-11-22",
+            "imputed": true,
+            "start": "2018-11-22"
+          },
+          {
+            "days": 1,
+            "end": "2019-12-08",
+            "imputed": true,
+            "start": "2019-12-08"
+          },
+          {
+            "days": 1,
+            "end": "2024-07-09",
+            "imputed": true,
+            "start": "2024-07-09"
+          },
+          {
+            "days": 2,
+            "end": "2024-10-05",
+            "imputed": true,
+            "start": "2024-10-04"
+          },
+          {
+            "days": 4,
+            "end": "2025-03-20",
+            "imputed": true,
+            "start": "2025-03-17"
+          },
+          {
+            "days": 2,
+            "end": "2025-07-25",
+            "imputed": true,
+            "start": "2025-07-24"
+          },
+          {
+            "days": 1,
+            "end": "2025-07-30",
+            "imputed": true,
+            "start": "2025-07-30"
+          },
+          {
+            "days": 1,
+            "end": "2025-08-01",
+            "imputed": true,
+            "start": "2025-08-01"
+          },
+          {
+            "days": 1,
+            "end": "2025-09-08",
+            "imputed": true,
+            "start": "2025-09-08"
+          }
+        ],
+        "leading_missing_days": 1,
+        "trailing_missing_days": 1
+      }
+    }
+  },
+  "imputed": {
+    "biomass": {
+      "count": 31,
+      "method": "linear interpolation, interior gaps of at most 4 days"
+    },
+    "demand": {
+      "count": 32,
+      "method": "linear interpolation, interior gaps of at most 4 days"
+    },
+    "hydro": {
+      "count": 32,
+      "method": "linear interpolation, interior gaps of at most 4 days"
+    },
+    "solar": {
+      "count": 15,
+      "method": "linear interpolation, interior gaps of at most 4 days"
+    },
+    "total_renewables": {
+      "count": 0,
+      "method": "derived from imputed components, not imputed separately"
+    },
+    "wind": {
+      "count": 32,
+      "method": "linear interpolation, interior gaps of at most 4 days"
+    }
+  },
+  "leading_zero_masking": {
+    "biomass": {
+      "first_positive_timestamp": "2012-02-01 16:35:01",
+      "nonzero_before_first_positive": 0,
+      "samples_masked": 71797,
+      "zeros_masked": 71797
+    },
+    "demand": {
+      "first_positive_timestamp": "2011-05-27 15:50:04",
+      "nonzero_before_first_positive": 0,
+      "samples_masked": 0,
+      "zeros_masked": 0
+    },
+    "hydro": {
+      "first_positive_timestamp": "2011-05-27 15:50:04",
+      "nonzero_before_first_positive": 0,
+      "samples_masked": 0,
+      "zeros_masked": 0
+    },
+    "solar": {
+      "first_positive_timestamp": "2016-10-29 11:30:01",
+      "nonzero_before_first_positive": 0,
+      "samples_masked": 568945,
+      "zeros_masked": 568945
+    },
+    "wind": {
+      "first_positive_timestamp": "2011-05-27 15:50:04",
+      "nonzero_before_first_positive": 0,
+      "samples_masked": 0,
+      "zeros_masked": 0
+    }
+  },
+  "missing": {
+    "daily": {
+      "biomass": {
+        "after_first_valid": 1,
+        "before_first_valid": 251,
+        "total": 252
+      },
+      "demand": {
+        "after_first_valid": 1,
+        "before_first_valid": 1,
+        "total": 2
+      },
+      "hydro": {
+        "after_first_valid": 1,
+        "before_first_valid": 1,
+        "total": 2
+      },
+      "solar": {
+        "after_first_valid": 1,
+        "before_first_valid": 1983,
+        "total": 1984
+      },
+      "total_renewables": {
+        "after_first_valid": 1,
+        "before_first_valid": 1983,
+        "total": 1984
+      },
+      "wind": {
+        "after_first_valid": 1,
+        "before_first_valid": 1,
+        "total": 2
+      }
+    },
+    "raw": {
+      "demand": {
+        "BRITNED_FLOW": 0,
+        "EAST_WEST_FLOW": 0,
+        "ELECLINK_FLOW": 0,
+        "EMBEDDED_SOLAR_CAPACITY": 0,
+        "EMBEDDED_SOLAR_GENERATION": 0,
+        "EMBEDDED_WIND_CAPACITY": 0,
+        "EMBEDDED_WIND_GENERATION": 0,
+        "ENGLAND_WALES_DEMAND": 0,
+        "FORECAST_ACTUAL_INDICATOR": 0,
+        "GREENLINK_FLOW": 0,
+        "IFA2_FLOW": 0,
+        "IFA_FLOW": 0,
+        "MOYLE_FLOW": 0,
+        "ND": 0,
+        "NEMO_FLOW": 0,
+        "NON_BM_STOR": 0,
+        "NSL_FLOW": 0,
+        "PUMP_STORAGE_PUMPING": 0,
+        "SCOTTISH_TRANSFER": 0,
+        "SETTLEMENT_DATE": 0,
+        "SETTLEMENT_PERIOD": 0,
+        "TSD": 0,
+        "VIKING_FLOW": 0
+      },
+      "generation": {
+        "biomass": 0,
+        "ccgt": 0,
+        "coal": 0,
+        "demand": 0,
+        "dutch_ict": 0,
+        "ew_ict": 0,
+        "french_ict": 0,
+        "frequency": 0,
+        "hydro": 0,
+        "id": 0,
+        "ifa2": 0,
+        "intelec_ict": 0,
+        "irish_ict": 0,
+        "nemo": 0,
+        "north_south": 0,
+        "nsl": 0,
+        "nuclear": 0,
+        "ocgt": 0,
+        "oil": 0,
+        "other": 0,
+        "pumped": 0,
+        "scotland_england": 0,
+        "solar": 0,
+        "vkl_ict": 0,
+        "wind": 0
+      }
+    }
+  },
+  "monthly": {
+    "rows": 188
+  },
+  "outlier_thresholds": {
+    "iqr_k": 1.5,
+    "z_std_ddof": 1,
+    "zscore": 3.0
+  },
+  "outliers": {
+    "biomass": {
+      "iqr": 0,
+      "zscore": 0
+    },
+    "demand": {
+      "iqr": 17,
+      "zscore": 12
+    },
+    "hydro": {
+      "iqr": 3,
+      "zscore": 4
+    },
+    "solar": {
+      "iqr": 40,
+      "zscore": 35
+    },
+    "total_renewables": {
+      "iqr": 1,
+      "zscore": 1
+    },
+    "wind": {
+      "iqr": 58,
+      "zscore": 20
+    }
+  },
+  "sources": {
+    "demand": {
+      "columns": [
+        "SETTLEMENT_DATE",
+        "SETTLEMENT_PERIOD",
+        "ND",
+        "FORECAST_ACTUAL_INDICATOR",
+        "TSD",
+        "ENGLAND_WALES_DEMAND",
+        "EMBEDDED_WIND_GENERATION",
+        "EMBEDDED_WIND_CAPACITY",
+        "EMBEDDED_SOLAR_GENERATION",
+        "EMBEDDED_SOLAR_CAPACITY",
+        "NON_BM_STOR",
+        "PUMP_STORAGE_PUMPING",
+        "SCOTTISH_TRANSFER",
+        "IFA_FLOW",
+        "IFA2_FLOW",
+        "BRITNED_FLOW",
+        "MOYLE_FLOW",
+        "EAST_WEST_FLOW",
+        "NEMO_FLOW",
+        "NSL_FLOW",
+        "ELECLINK_FLOW",
+        "VIKING_FLOW",
+        "GREENLINK_FLOW"
+      ],
+      "duplicates_removed": 0,
+      "first_timestamp": "2026-01-01 00:00:00",
+      "granularity": "30min",
+      "interval": "30min",
+      "last_timestamp": "2026-11-26 23:30:00",
+      "rows": 15840
+    },
+    "generation": {
+      "columns": [
+        "id",
+        "timestamp",
+        "demand",
+        "frequency",
+        "coal",
+        "nuclear",
+        "ccgt",
+        "wind",
+        "pumped",
+        "hydro",
+        "biomass",
+        "oil",
+        "solar",
+        "ocgt",
+        "french_ict",
+        "dutch_ict",
+        "irish_ict",
+        "ew_ict",
+        "nemo",
+        "other",
+        "north_south",
+        "scotland_england",
+        "ifa2",
+        "intelec_ict",
+        "nsl",
+        "vkl_ict"
+      ],
+      "duplicates_removed": 62,
+      "first_timestamp": "2011-05-27 15:50:04",
+      "granularity": "5min",
+      "interval": "5min",
+      "last_timestamp": "2026-12-17 17:30:33",
+      "rows": 1632608
+    }
+  },
+  "timestamp_handling": {
+    "demand": "settlement date and period converted from Europe/London to UTC",
+    "generation": "naive timestamps taken as UTC"
+  },
+  "total_renewables_rule": "sum of wind, solar, hydro, biomass; NaN unless all four are valid"
+}

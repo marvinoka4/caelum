@@ -1,0 +1,25 @@
+# Raw data (never committed)
+sources/
+
+# Node and Next.js
+node_modules/
+.next/
+out/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+
+# Local tooling and project notes (not tracked)
+.kiro/
+CLAUDE.md
+requirements.txt
