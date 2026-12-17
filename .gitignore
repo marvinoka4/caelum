@@ -22,4 +22,3 @@ venv/
 # Local tooling and project notes (not tracked)
 .kiro/
 CLAUDE.md
-requirements.txt
