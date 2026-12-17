@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({
             Sheffield (PV_Live). Demand data from NESO.
           </p>
         </footer>
+        <SpeedInsights />
       </body>
     </html>
   );
