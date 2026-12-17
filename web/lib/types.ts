@@ -22,7 +22,11 @@ export interface TrendsData {
   seasonal: JsonObject;
   anomalies: unknown[];
   wind_2021: JsonObject;
-  monthly: unknown[];
+  monthly: {
+    month: string[];
+    gwh: Record<string, number[]>;
+    mw_mean: Record<string, number[]>;
+  };
 }
 
 export interface CorrelationsData {

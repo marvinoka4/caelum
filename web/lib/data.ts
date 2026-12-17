@@ -50,7 +50,7 @@ const SPECS: Record<DataFileName, Spec> = {
     seasonal: "object",
     anomalies: "array",
     wind_2021: "object",
-    monthly: "array",
+    monthly: "object",
   },
   "correlations.json": { pearson_vs_demand: "object", n_obs: "any" },
   "forecasts.json": { splits: "object", origins: "array", series: "object" },

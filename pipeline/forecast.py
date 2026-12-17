@@ -394,8 +394,9 @@ def evaluate_model(model_name: str, series: pd.Series, splits: Splits,
 # ---------------------------------------------------------------------------
 # Task 5.3: intervals, clipping, metrics and the benchmark runner
 # ---------------------------------------------------------------------------
-import json
 import sys
+
+from pipeline.export import dump_json
 import time
 from pathlib import Path
 
@@ -568,11 +569,10 @@ def run_benchmark(daily: pd.DataFrame, cfg: Config = DEFAULT_CONFIG, verbose: bo
 
 
 def write_benchmark_json(result: BenchmarkResult, out_dir: Path | None = None) -> None:
-    """Write sorted key JSON without timestamps (export.py will replace this in task 7.1)."""
+    """Write forecasts.json and metrics.json through the single export writer."""
     out = Path(out_dir) if out_dir else DEFAULT_CONFIG.artifacts_dir / "json"
-    out.mkdir(parents=True, exist_ok=True)
     for name, obj in (("forecasts.json", result.forecasts), ("metrics.json", result.metrics)):
-        (out / name).write_text(json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n")
+        dump_json(obj, out / name, DEFAULT_CONFIG.json_precision)
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from pipeline.config import DEFAULT_CONFIG, Config
+from pipeline.export import dump_json
 
 GEN_SOURCES = ("wind", "solar", "hydro", "biomass", "total_renewables")
 ALL_SERIES = GEN_SOURCES + ("demand",)
@@ -378,8 +379,7 @@ def load_datasets(cfg: Config = DEFAULT_CONFIG) -> tuple[pd.DataFrame, pd.DataFr
 
 
 def write_json(obj: dict, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    dump_json(obj, path, DEFAULT_CONFIG.json_precision)
 
 
 def run_eda(cfg: Config = DEFAULT_CONFIG) -> dict:

@@ -1,0 +1,6 @@
+series,pearson_vs_demand,n_obs
+biomass,-0.1396,5432
+hydro,0.3860,5682
+solar,-0.6645,3700
+total_renewables,-0.0147,3700
+wind,-0.1753,5682

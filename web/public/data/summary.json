@@ -1,0 +1,154 @@
+{
+  "date_range": {
+    "end": "2026-12-17",
+    "n_days": 5684,
+    "start": "2011-05-27"
+  },
+  "headline_findings": [
+    {
+      "id": "renewable_share_trend",
+      "text": "Renewable share of demand rose from 21.8% in 2017 to 43.1% in 2025 (complete years only)."
+    },
+    {
+      "id": "wind_growth",
+      "text": "Annual wind generation was 12610 GWh in 2012 and 69081 GWh in 2025."
+    },
+    {
+      "id": "wind_2021",
+      "text": "Wind generation in 2021 fell below both neighbouring years: -10.6% versus 2020 and -20.7% versus 2022."
+    },
+    {
+      "id": "wind_seasonality",
+      "text": "Mean daily wind generation is 153.7 GWh in winter and 80.7 GWh in summer."
+    },
+    {
+      "id": "solar_seasonality",
+      "text": "Mean daily solar generation is 11.6 GWh in winter and 54.4 GWh in summer."
+    },
+    {
+      "id": "demand_correlation",
+      "text": "The strongest daily correlation with demand is solar (r = -0.66, n = 3700)."
+    },
+    {
+      "id": "anomalies",
+      "text": "3 source months deviate from their calendar month norm by more than the configured z-score."
+    }
+  ],
+  "series": {
+    "biomass": {
+      "complete_years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2012-02-02",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 5432
+    },
+    "demand": {
+      "complete_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2011-05-28",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 5682
+    },
+    "hydro": {
+      "complete_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2011-05-28",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 5682
+    },
+    "solar": {
+      "complete_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2016-10-30",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 3700
+    },
+    "total_renewables": {
+      "complete_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2016-10-30",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 3700
+    },
+    "wind": {
+      "complete_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "first_valid": "2011-05-28",
+      "last_valid": "2026-12-16",
+      "n_valid_days": 5682
+    }
+  }
+}

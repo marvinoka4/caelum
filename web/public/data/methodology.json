@@ -1,0 +1,189 @@
+{
+  "attribution": [
+    "Elexon (Balancing Mechanism Reporting Service open data)",
+    "University of Sheffield (PV_Live solar estimates)",
+    "NESO (National Energy System Operator historic demand data)"
+  ],
+  "cleaning": {
+    "duplicate_rule": "last",
+    "duplicates_removed": {
+      "demand": 0,
+      "generation": 62
+    },
+    "first_valid": {
+      "biomass": "2012-02-02",
+      "demand": "2011-05-28",
+      "hydro": "2011-05-28",
+      "solar": "2016-10-30",
+      "total_renewables": "2016-10-30",
+      "wind": "2011-05-28"
+    },
+    "imputed_days": {
+      "biomass": 31,
+      "demand": 32,
+      "hydro": 32,
+      "solar": 15,
+      "total_renewables": 0,
+      "wind": 32
+    },
+    "max_impute_gap_days": 4,
+    "min_day_coverage": 0.9,
+    "outlier_flags": {
+      "biomass": {
+        "iqr": 0,
+        "zscore": 0
+      },
+      "demand": {
+        "iqr": 17,
+        "zscore": 12
+      },
+      "hydro": {
+        "iqr": 3,
+        "zscore": 4
+      },
+      "solar": {
+        "iqr": 40,
+        "zscore": 35
+      },
+      "total_renewables": {
+        "iqr": 1,
+        "zscore": 1
+      },
+      "wind": {
+        "iqr": 58,
+        "zscore": 20
+      }
+    },
+    "outlier_thresholds": {
+      "iqr_k": 1.5,
+      "zscore": 3.0
+    }
+  },
+  "datasets": {
+    "daily": {
+      "first_date": "2011-05-27",
+      "label": "Daily dataset",
+      "last_date": "2026-12-17",
+      "rows": 5684,
+      "sha256": "7a19fb62d35407907bc1fe0e6591e49966dea8ce1e67a7f0a8a66da4d7ffea2e"
+    },
+    "demand": {
+      "interval": "30min",
+      "label": "Great Britain national demand",
+      "rows": 15840,
+      "sha256": "fb34ec034a6cb99f21ef5bcdf138b13fcb9ddd99a6a3765c5f4ea8a167244da3"
+    },
+    "generation": {
+      "interval": "5min",
+      "label": "Great Britain generation by fuel type",
+      "rows": 1632608,
+      "sha256": "91cb3b05f35a7a02974ba63510d1801f9e20b4ada743bb1aec0346f3609914bb"
+    },
+    "monthly": {
+      "label": "Monthly dataset",
+      "rows": 188,
+      "sha256": "db9260ebcddac9ce4b2c21150be09ab20ba724c3dafa57f9bc8730501efbd2f6"
+    }
+  },
+  "evaluation": {
+    "horizon_days": 14,
+    "interval_alpha": 0.1,
+    "metrics": [
+      "rmse",
+      "mae"
+    ],
+    "origin_step_days": 30,
+    "seasonal_period": 7,
+    "unit": "GWh/day"
+  },
+  "libraries": {
+    "lightgbm": "4.5.0",
+    "matplotlib": "3.9.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "prophet": "1.1.6",
+    "python": "3.11.12",
+    "scikit-learn": "1.5.2",
+    "seaborn": "0.13.2",
+    "statsmodels": "0.14.4"
+  },
+  "models": {
+    "arima_orders": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "lags": [
+      1,
+      2,
+      7,
+      14,
+      28
+    ],
+    "lightgbm": {
+      "deterministic": true,
+      "force_row_wise": true,
+      "learning_rate": 0.05,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "num_leaves": 31
+    },
+    "names": [
+      "seasonal_naive",
+      "arima",
+      "sarima",
+      "prophet",
+      "lightgbm"
+    ],
+    "sarima_orders": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "sarima_seasonal_orders": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "targets": [
+      "total_renewables",
+      "wind",
+      "solar",
+      "hydro",
+      "biomass"
+    ]
+  },
+  "precision": 4,
+  "seed": 42,
+  "splits": {
+    "test_end": "2025-12-31",
+    "train_end": "2023-12-31",
+    "val_end": "2024-12-31"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "n_obs": {
+    "biomass": 5432,
+    "hydro": 5682,
+    "solar": 3700,
+    "total_renewables": 3700,
+    "wind": 5682
+  },
+  "pearson_vs_demand": {
+    "biomass": -0.1396,
+    "hydro": 0.386,
+    "solar": -0.6645,
+    "total_renewables": -0.0147,
+    "wind": -0.1753
+  }
+}

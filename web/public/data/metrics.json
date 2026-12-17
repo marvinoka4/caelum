@@ -1,0 +1,764 @@
+{
+  "by_season": {
+    "biomass": {
+      "arima": {
+        "autumn": {
+          "mae": 15.3039,
+          "n": 43,
+          "rmse": 18.8814
+        },
+        "spring": {
+          "mae": 17.6267,
+          "n": 43,
+          "rmse": 21.9489
+        },
+        "summer": {
+          "mae": 18.8376,
+          "n": 44,
+          "rmse": 21.3689
+        },
+        "winter": {
+          "mae": 9.0784,
+          "n": 38,
+          "rmse": 10.7273
+        }
+      },
+      "lightgbm": {
+        "autumn": {
+          "mae": 14.3909,
+          "n": 43,
+          "rmse": 17.6055
+        },
+        "spring": {
+          "mae": 18.1068,
+          "n": 43,
+          "rmse": 22.3042
+        },
+        "summer": {
+          "mae": 16.4249,
+          "n": 44,
+          "rmse": 18.5863
+        },
+        "winter": {
+          "mae": 13.2112,
+          "n": 38,
+          "rmse": 15.158
+        }
+      },
+      "prophet": {
+        "autumn": {
+          "mae": 13.5958,
+          "n": 43,
+          "rmse": 16.8816
+        },
+        "spring": {
+          "mae": 14.4927,
+          "n": 43,
+          "rmse": 16.4078
+        },
+        "summer": {
+          "mae": 17.1771,
+          "n": 44,
+          "rmse": 19.3006
+        },
+        "winter": {
+          "mae": 10.6041,
+          "n": 38,
+          "rmse": 12.7362
+        }
+      },
+      "sarima": {
+        "autumn": {
+          "mae": 14.4797,
+          "n": 43,
+          "rmse": 18.6154
+        },
+        "spring": {
+          "mae": 14.1634,
+          "n": 43,
+          "rmse": 17.6463
+        },
+        "summer": {
+          "mae": 15.6307,
+          "n": 44,
+          "rmse": 18.2968
+        },
+        "winter": {
+          "mae": 10.066,
+          "n": 38,
+          "rmse": 12.0222
+        }
+      },
+      "seasonal_naive": {
+        "autumn": {
+          "mae": 20.2505,
+          "n": 43,
+          "rmse": 26.6904
+        },
+        "spring": {
+          "mae": 21.9238,
+          "n": 43,
+          "rmse": 28.4277
+        },
+        "summer": {
+          "mae": 18.6484,
+          "n": 44,
+          "rmse": 22.6947
+        },
+        "winter": {
+          "mae": 11.2191,
+          "n": 38,
+          "rmse": 13.6272
+        }
+      }
+    },
+    "hydro": {
+      "arima": {
+        "autumn": {
+          "mae": 3.4511,
+          "n": 43,
+          "rmse": 4.2415
+        },
+        "spring": {
+          "mae": 4.1363,
+          "n": 43,
+          "rmse": 4.9625
+        },
+        "summer": {
+          "mae": 1.7251,
+          "n": 44,
+          "rmse": 2.1945
+        },
+        "winter": {
+          "mae": 3.0122,
+          "n": 38,
+          "rmse": 3.6737
+        }
+      },
+      "lightgbm": {
+        "autumn": {
+          "mae": 2.7285,
+          "n": 43,
+          "rmse": 3.4658
+        },
+        "spring": {
+          "mae": 3.4865,
+          "n": 43,
+          "rmse": 4.587
+        },
+        "summer": {
+          "mae": 1.353,
+          "n": 44,
+          "rmse": 1.7141
+        },
+        "winter": {
+          "mae": 3.1401,
+          "n": 38,
+          "rmse": 3.5251
+        }
+      },
+      "prophet": {
+        "autumn": {
+          "mae": 2.6684,
+          "n": 43,
+          "rmse": 3.3131
+        },
+        "spring": {
+          "mae": 2.9589,
+          "n": 43,
+          "rmse": 3.2776
+        },
+        "summer": {
+          "mae": 1.9029,
+          "n": 44,
+          "rmse": 2.4255
+        },
+        "winter": {
+          "mae": 3.3433,
+          "n": 38,
+          "rmse": 3.8245
+        }
+      },
+      "sarima": {
+        "autumn": {
+          "mae": 3.5447,
+          "n": 43,
+          "rmse": 4.3375
+        },
+        "spring": {
+          "mae": 4.1877,
+          "n": 43,
+          "rmse": 5.0335
+        },
+        "summer": {
+          "mae": 1.7384,
+          "n": 44,
+          "rmse": 2.2345
+        },
+        "winter": {
+          "mae": 2.9733,
+          "n": 38,
+          "rmse": 3.6506
+        }
+      },
+      "seasonal_naive": {
+        "autumn": {
+          "mae": 4.7341,
+          "n": 43,
+          "rmse": 5.6274
+        },
+        "spring": {
+          "mae": 3.4533,
+          "n": 43,
+          "rmse": 4.5209
+        },
+        "summer": {
+          "mae": 2.1088,
+          "n": 44,
+          "rmse": 2.4859
+        },
+        "winter": {
+          "mae": 3.7807,
+          "n": 38,
+          "rmse": 4.72
+        }
+      }
+    },
+    "solar": {
+      "arima": {
+        "autumn": {
+          "mae": 12.7456,
+          "n": 43,
+          "rmse": 15.3895
+        },
+        "spring": {
+          "mae": 13.7863,
+          "n": 43,
+          "rmse": 16.4991
+        },
+        "summer": {
+          "mae": 16.5258,
+          "n": 44,
+          "rmse": 19.5528
+        },
+        "winter": {
+          "mae": 9.2999,
+          "n": 38,
+          "rmse": 10.8257
+        }
+      },
+      "lightgbm": {
+        "autumn": {
+          "mae": 11.5896,
+          "n": 43,
+          "rmse": 14.7686
+        },
+        "spring": {
+          "mae": 24.647,
+          "n": 43,
+          "rmse": 28.0108
+        },
+        "summer": {
+          "mae": 20.3102,
+          "n": 44,
+          "rmse": 24.6918
+        },
+        "winter": {
+          "mae": 7.5698,
+          "n": 38,
+          "rmse": 9.3411
+        }
+      },
+      "prophet": {
+        "autumn": {
+          "mae": 12.9183,
+          "n": 43,
+          "rmse": 15.4922
+        },
+        "spring": {
+          "mae": 23.0319,
+          "n": 43,
+          "rmse": 26.189
+        },
+        "summer": {
+          "mae": 17.7819,
+          "n": 44,
+          "rmse": 21.2447
+        },
+        "winter": {
+          "mae": 10.4449,
+          "n": 38,
+          "rmse": 12.4659
+        }
+      },
+      "sarima": {
+        "autumn": {
+          "mae": 12.8092,
+          "n": 43,
+          "rmse": 15.0753
+        },
+        "spring": {
+          "mae": 12.4714,
+          "n": 43,
+          "rmse": 15.0323
+        },
+        "summer": {
+          "mae": 18.7343,
+          "n": 44,
+          "rmse": 22.4763
+        },
+        "winter": {
+          "mae": 10.2816,
+          "n": 38,
+          "rmse": 12.2393
+        }
+      },
+      "seasonal_naive": {
+        "autumn": {
+          "mae": 17.519,
+          "n": 43,
+          "rmse": 21.064
+        },
+        "spring": {
+          "mae": 19.1557,
+          "n": 43,
+          "rmse": 23.2544
+        },
+        "summer": {
+          "mae": 17.8412,
+          "n": 44,
+          "rmse": 22.2205
+        },
+        "winter": {
+          "mae": 10.166,
+          "n": 38,
+          "rmse": 13.0522
+        }
+      }
+    },
+    "total_renewables": {
+      "arima": {
+        "autumn": {
+          "mae": 79.4039,
+          "n": 43,
+          "rmse": 93.5369
+        },
+        "spring": {
+          "mae": 47.0882,
+          "n": 43,
+          "rmse": 61.7793
+        },
+        "summer": {
+          "mae": 48.6053,
+          "n": 44,
+          "rmse": 58.8942
+        },
+        "winter": {
+          "mae": 77.1894,
+          "n": 38,
+          "rmse": 92.091
+        }
+      },
+      "lightgbm": {
+        "autumn": {
+          "mae": 96.2243,
+          "n": 43,
+          "rmse": 108.2676
+        },
+        "spring": {
+          "mae": 62.1324,
+          "n": 43,
+          "rmse": 76.4816
+        },
+        "summer": {
+          "mae": 66.3726,
+          "n": 44,
+          "rmse": 83.4041
+        },
+        "winter": {
+          "mae": 80.2587,
+          "n": 38,
+          "rmse": 99.872
+        }
+      },
+      "prophet": {
+        "autumn": {
+          "mae": 88.2805,
+          "n": 43,
+          "rmse": 100.4564
+        },
+        "spring": {
+          "mae": 45.4346,
+          "n": 43,
+          "rmse": 56.6198
+        },
+        "summer": {
+          "mae": 52.4103,
+          "n": 44,
+          "rmse": 65.4954
+        },
+        "winter": {
+          "mae": 69.7644,
+          "n": 38,
+          "rmse": 83.0348
+        }
+      },
+      "sarima": {
+        "autumn": {
+          "mae": 79.5148,
+          "n": 43,
+          "rmse": 93.5711
+        },
+        "spring": {
+          "mae": 44.9333,
+          "n": 43,
+          "rmse": 59.732
+        },
+        "summer": {
+          "mae": 48.3039,
+          "n": 44,
+          "rmse": 58.9289
+        },
+        "winter": {
+          "mae": 77.7338,
+          "n": 38,
+          "rmse": 91.0051
+        }
+      },
+      "seasonal_naive": {
+        "autumn": {
+          "mae": 82.9778,
+          "n": 43,
+          "rmse": 105.5924
+        },
+        "spring": {
+          "mae": 59.2342,
+          "n": 43,
+          "rmse": 76.1948
+        },
+        "summer": {
+          "mae": 82.5506,
+          "n": 44,
+          "rmse": 100.7437
+        },
+        "winter": {
+          "mae": 73.547,
+          "n": 38,
+          "rmse": 94.0832
+        }
+      }
+    },
+    "wind": {
+      "arima": {
+        "autumn": {
+          "mae": 87.6932,
+          "n": 43,
+          "rmse": 103.4254
+        },
+        "spring": {
+          "mae": 62.5611,
+          "n": 43,
+          "rmse": 74.6731
+        },
+        "summer": {
+          "mae": 60.4399,
+          "n": 44,
+          "rmse": 73.1666
+        },
+        "winter": {
+          "mae": 78.7104,
+          "n": 38,
+          "rmse": 95.8917
+        }
+      },
+      "lightgbm": {
+        "autumn": {
+          "mae": 99.9426,
+          "n": 43,
+          "rmse": 118.8829
+        },
+        "spring": {
+          "mae": 52.1473,
+          "n": 43,
+          "rmse": 67.1352
+        },
+        "summer": {
+          "mae": 77.7086,
+          "n": 44,
+          "rmse": 95.118
+        },
+        "winter": {
+          "mae": 86.0883,
+          "n": 38,
+          "rmse": 106.9525
+        }
+      },
+      "prophet": {
+        "autumn": {
+          "mae": 92.2842,
+          "n": 43,
+          "rmse": 106.9457
+        },
+        "spring": {
+          "mae": 57.6198,
+          "n": 43,
+          "rmse": 71.8041
+        },
+        "summer": {
+          "mae": 61.7172,
+          "n": 44,
+          "rmse": 73.5273
+        },
+        "winter": {
+          "mae": 75.1759,
+          "n": 38,
+          "rmse": 88.6969
+        }
+      },
+      "sarima": {
+        "autumn": {
+          "mae": 88.1631,
+          "n": 43,
+          "rmse": 103.7233
+        },
+        "spring": {
+          "mae": 60.8713,
+          "n": 43,
+          "rmse": 73.6594
+        },
+        "summer": {
+          "mae": 60.6971,
+          "n": 44,
+          "rmse": 73.6314
+        },
+        "winter": {
+          "mae": 78.4298,
+          "n": 38,
+          "rmse": 94.5218
+        }
+      },
+      "seasonal_naive": {
+        "autumn": {
+          "mae": 102.8347,
+          "n": 43,
+          "rmse": 126.1943
+        },
+        "spring": {
+          "mae": 76.359,
+          "n": 43,
+          "rmse": 95.2206
+        },
+        "summer": {
+          "mae": 96.0773,
+          "n": 44,
+          "rmse": 120.5244
+        },
+        "winter": {
+          "mae": 79.1728,
+          "n": 38,
+          "rmse": 99.2218
+        }
+      }
+    }
+  },
+  "coverage": {
+    "biomass": {
+      "arima": 0.7917,
+      "lightgbm": 0.8333,
+      "prophet": 0.9702,
+      "sarima": 0.8631,
+      "seasonal_naive": 0.8512
+    },
+    "hydro": {
+      "arima": 0.7917,
+      "lightgbm": 0.9167,
+      "prophet": 0.9762,
+      "sarima": 0.7738,
+      "seasonal_naive": 0.9048
+    },
+    "solar": {
+      "arima": 0.8512,
+      "lightgbm": 0.6429,
+      "prophet": 0.631,
+      "sarima": 0.8452,
+      "seasonal_naive": 0.8333
+    },
+    "total_renewables": {
+      "arima": 0.9405,
+      "lightgbm": 0.875,
+      "prophet": 0.9107,
+      "sarima": 0.9345,
+      "seasonal_naive": 0.9345
+    },
+    "wind": {
+      "arima": 0.9048,
+      "lightgbm": 0.8333,
+      "prophet": 0.8452,
+      "sarima": 0.9107,
+      "seasonal_naive": 0.8929
+    }
+  },
+  "failures": [],
+  "overall": {
+    "biomass": {
+      "arima": {
+        "mae": 15.4157,
+        "n": 168,
+        "rmse": 18.9784,
+        "status": "ok"
+      },
+      "lightgbm": {
+        "mae": 15.6079,
+        "n": 168,
+        "rmse": 18.6845,
+        "status": "ok"
+      },
+      "prophet": {
+        "mae": 14.0866,
+        "n": 168,
+        "rmse": 16.6163,
+        "status": "ok"
+      },
+      "sarima": {
+        "mae": 13.7018,
+        "n": 168,
+        "rmse": 16.9932,
+        "status": "ok"
+      },
+      "seasonal_naive": {
+        "mae": 18.2164,
+        "n": 168,
+        "rmse": 23.7923,
+        "status": "ok"
+      }
+    },
+    "hydro": {
+      "arima": {
+        "mae": 3.0751,
+        "n": 168,
+        "rmse": 3.9015,
+        "status": "ok"
+      },
+      "lightgbm": {
+        "mae": 2.6554,
+        "n": 168,
+        "rmse": 3.4699,
+        "status": "ok"
+      },
+      "prophet": {
+        "mae": 2.6949,
+        "n": 168,
+        "rmse": 3.2262,
+        "status": "ok"
+      },
+      "sarima": {
+        "mae": 3.107,
+        "n": 168,
+        "rmse": 3.9525,
+        "status": "ok"
+      },
+      "seasonal_naive": {
+        "mae": 3.503,
+        "n": 168,
+        "rmse": 4.4715,
+        "status": "ok"
+      }
+    },
+    "solar": {
+      "arima": {
+        "mae": 13.2226,
+        "n": 168,
+        "rmse": 16.0291,
+        "status": "ok"
+      },
+      "lightgbm": {
+        "mae": 16.3064,
+        "n": 168,
+        "rmse": 20.8821,
+        "status": "ok"
+      },
+      "prophet": {
+        "mae": 16.2212,
+        "n": 168,
+        "rmse": 19.7569,
+        "status": "ok"
+      },
+      "sarima": {
+        "mae": 13.7028,
+        "n": 168,
+        "rmse": 16.7988,
+        "status": "ok"
+      },
+      "seasonal_naive": {
+        "mae": 16.3591,
+        "n": 168,
+        "rmse": 20.4896,
+        "status": "ok"
+      }
+    },
+    "total_renewables": {
+      "arima": {
+        "mae": 62.5654,
+        "n": 168,
+        "rmse": 77.7364,
+        "status": "ok"
+      },
+      "lightgbm": {
+        "mae": 76.0688,
+        "n": 168,
+        "rmse": 92.6035,
+        "status": "ok"
+      },
+      "prophet": {
+        "mae": 63.7312,
+        "n": 168,
+        "rmse": 78.0159,
+        "status": "ok"
+      },
+      "sarima": {
+        "mae": 62.0865,
+        "n": 168,
+        "rmse": 77.052,
+        "status": "ok"
+      },
+      "seasonal_naive": {
+        "mae": 74.6556,
+        "n": 168,
+        "rmse": 94.8687,
+        "status": "ok"
+      }
+    },
+    "wind": {
+      "arima": {
+        "mae": 72.091,
+        "n": 168,
+        "rmse": 87.4473,
+        "status": "ok"
+      },
+      "lightgbm": {
+        "mae": 78.7524,
+        "n": 168,
+        "rmse": 98.6304,
+        "status": "ok"
+      },
+      "prophet": {
+        "mae": 71.5364,
+        "n": 168,
+        "rmse": 86.2698,
+        "status": "ok"
+      },
+      "sarima": {
+        "mae": 71.7826,
+        "n": 168,
+        "rmse": 87.0816,
+        "status": "ok"
+      },
+      "seasonal_naive": {
+        "mae": 88.9363,
+        "n": 168,
+        "rmse": 111.4812,
+        "status": "ok"
+      }
+    }
+  }
+}
