@@ -35,7 +35,7 @@ def reference_flags(arr, iqr_k, z):
     return iqr_ref, z_ref
 
 
-# Feature: caelum, Property 7: Outlier flagging is non-destructive and matches the reference rule
+# Feature: v1, Property 7: Outlier flagging is non-destructive and matches the reference rule
 # **Validates: Requirements 3.3, 3.4, 3.5**
 @settings(max_examples=300, deadline=None)
 @given(

@@ -28,7 +28,7 @@ def demand_pair(draw):
     return _daily(START, gen_vals), _daily(START + pd.Timedelta(days=offset), neso_vals)
 
 
-# Feature: caelum, Property 11
+# Feature: v1, Property 11: Demand merge and cross-check
 # **Validates: Requirements 4.7, 4.8**
 @settings(max_examples=200, deadline=None)
 @given(demand_pair())
