@@ -19,6 +19,3 @@ venv/
 # OS files
 .DS_Store
 
-# Local tooling and project notes (not tracked)
-.kiro/
-CLAUDE.md
